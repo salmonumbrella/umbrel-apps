@@ -1,0 +1,47 @@
+manifestVersion: 1
+id: docbank
+storage:
+  dataRoot: data
+category: files
+name: Docbank
+version: "0.19.0"
+tagline: A system of record for your documents
+description: >-
+  Docbank keeps PDFs, images, text files, and email in one vault on your
+  Umbrel. Every file is stored as an immutable, hash-verified version in a
+  virtual folder tree, so a document can be moved, replaced, or restored
+  without losing its history.
+
+
+  Setup note: open the app at `http://umbrel.local:8485` and sign in with the
+  API key. The API key is the password shown on this app's info screen in
+  Umbrel. Docbank accepts browser sign-in on that one address only; it does
+  not accept sign-in over `https://` or on the device's IP address.
+
+
+  In the browser you can upload files and folders, browse and search them by
+  name and text, read archived email, view photos, tag documents, restore
+  documents from the trash, and download verified copies.
+
+
+  The same API key works for the Docbank command-line app and for API clients.
+  For example, `docbank push ~/documents --to http://umbrel.local:8485` copies
+  a folder from your computer into the vault on your Umbrel.
+
+
+  Text search covers text files, Markdown, JSON, and email as soon as they are
+  added. Text search inside PDFs and Office files needs a processing profile,
+  which is configured with the Docbank command-line app.
+releaseNotes: ""
+developer: kenn.io
+website: https://docbank.ai
+dependencies: []
+repo: https://github.com/kenn-io/docbank
+support: https://github.com/kenn-io/docbank/issues
+port: 8485
+gallery: []
+path: ""
+defaultUsername: ""
+deterministicPassword: true
+submitter: salmonumbrella
+submission: https://github.com/getumbrel/umbrel-apps/pull/XXXX

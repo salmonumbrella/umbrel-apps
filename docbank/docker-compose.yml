@@ -1,0 +1,43 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: docbank_server_1
+      APP_PORT: 8485
+      # The Docbank CLI (`docbank push --to`) and API clients cannot present an
+      # Umbrel browser session. Docbank requires its API key on /api/v1/* (as
+      # `Authorization: Bearer` or `X-Api-Key`) and answers 401 without it.
+      # The web app and its sign-in route stay behind Umbrel auth.
+      PROXY_AUTH_WHITELIST: "/api/v1/*"
+
+  server:
+    # PLACEHOLDER: kenn-io publishes no container image yet, so this digest is
+    # not real. Replace the tag and digest once upstream publishes one.
+    image: ghcr.io/kenn-io/docbank:0.19.0@sha256:0000000000000000000000000000000000000000000000000000000000000000
+    user: "1000:1000"
+    restart: on-failure
+    stop_grace_period: 1m
+    environment:
+      # Docbank refuses to listen on a network address without an explicit API
+      # key. APP_PASSWORD is Umbrel's per-install secret, shown on the app's
+      # info screen; it is also the key for browser sign-in.
+      DOCBANK_API_KEY: "${APP_PASSWORD}"
+      DOCBANK_WEB_PUBLIC_ORIGIN: "http://${DEVICE_DOMAIN_NAME}:${APP_PROXY_PORT}"
+    # The image entrypoint is `docbank`. Browser sign-in on a network address
+    # needs `[web] public_origin` in config.toml, which has no environment
+    # override, so write it on first run. The file is only written when absent,
+    # so settings saved later from the web app survive.
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        set -e
+        CONFIG="$${DOCBANK_HOME:-/data}/config.toml"
+        if [ ! -f "$$CONFIG" ]; then
+          umask 077
+          printf '[web]\npublic_origin = "%s"\ntrust_private_network = true\n' "$$DOCBANK_WEB_PUBLIC_ORIGIN" > "$$CONFIG"
+        fi
+        exec docbank daemon run
+    volumes:
+      - ${APP_DATA_DIR}/data/vault:/data
+      - ${APP_DATA_DIR}/data/locks:/var/lib/docbank-locks
