@@ -54,6 +54,7 @@ gallery: []
 path: ""
 
 defaultUsername: ""
+defaultPassword: ""
 deterministicPassword: true
 
 submitter: salmonumbrella
