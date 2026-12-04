@@ -1,0 +1,51 @@
+manifestVersion: 1
+id: benchdb
+storage:
+  dataRoot: data
+category: developer
+name: BenchDB
+version: "0.0.0"
+tagline: Keep benchmark history and catch regressions
+description: >-
+  BenchDB is a self-hosted server for benchmark results. Your benchmark harness
+  writes JSON, the `benchdb` command-line app uploads it, and BenchDB keeps the
+  history of each benchmark on each machine. The dashboard shows runs, trends
+  and comparisons, and `benchdb ci report` tells a pull request whether it made
+  a benchmark slower.
+
+
+  Setup note: results come from the `benchdb` command-line app on the machines
+  that run your benchmarks, not from this screen. Those machines cannot sign in
+  to Umbrel, so first turn off "Require Umbrel login" for BenchDB in the app's
+  settings. Then submit with
+  `BENCHDB_TOKEN=<password> benchdb results submit "results/*.json" --server
+  http://umbrel.local:8642`. The token is the password shown on this app's info
+  screen. With Umbrel login off, anyone on your network can read results; only
+  requests with the token can write.
+
+
+  Each result keeps the commit, the run, the machine, the unit and the raw
+  observations. Results that share a benchmark, context, machine and repository
+  form one series, and each new result is scored against that series' history.
+
+
+  BenchDB works with benchmarks in any language that can write JSON. It does
+  not run or schedule benchmarks. Results are stored in PostgreSQL and archived
+  as Parquet files on your Umbrel.
+releaseNotes: ""
+
+developer: kenn.io
+website: https://benchdb.io
+dependencies: []
+repo: https://github.com/kenn-io/benchdb
+support: https://github.com/kenn-io/benchdb/issues
+
+port: 8642
+gallery: []
+path: ""
+
+defaultUsername: ""
+deterministicPassword: true
+
+submitter: salmonumbrella
+submission: https://github.com/getumbrel/umbrel-apps/pull/XXXX
