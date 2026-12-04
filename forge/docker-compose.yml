@@ -1,0 +1,32 @@
+version: "3.7"
+services:
+  app_proxy:
+    environment:
+      APP_HOST: forge_web_1
+      APP_PORT: 8091
+
+  web:
+    # DRAFT: upstream does not publish this image yet (kenn-io/forge#2127).
+    # Add the manifest-list digest once ghcr.io/kenn-io/forge:0.10.0 exists.
+    image: ghcr.io/kenn-io/forge:0.10.0
+    user: "1000:1000"
+    restart: on-failure
+    init: true
+    stop_grace_period: 1m
+    # Forge mints a random API token on first start and has no sign-in form,
+    # so seed the token Umbrel shows as the app password before it starts.
+    entrypoint:
+      - sh
+      - -c
+      - |
+        token_file=/home/forge/.kenn/forge/auth_token
+        if [ ! -s "$$token_file" ]; then
+          mkdir -p /home/forge/.kenn/forge
+          (umask 077 && printf '%s\n' "$$FORGE_AUTH_TOKEN" > "$$token_file")
+        fi
+        exec kenn-forge serve
+    environment:
+      FORGE_AUTH_TOKEN: ${APP_PASSWORD}
+      KENN_FORGE_ALLOWED_HOSTS: ${APP_FORGE_ALLOWED_HOSTS}
+    volumes:
+      - ${APP_DATA_DIR}/data/home:/home/forge

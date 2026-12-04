@@ -1,0 +1,60 @@
+manifestVersion: 1
+id: forge
+storage:
+  dataRoot: data
+environment:
+  - name: KENN_FORGE_GITHUB_TOKEN
+    services:
+      - web
+    note: >-
+      GitHub personal access token Forge uses to sync pull requests and issues. Use the repo scope for private repositories or public_repo for public ones. Forge has no token field in its own settings, so GitHub stays disconnected until this is set.
+category: developer
+name: Forge
+version: "0.10.0"
+tagline: Pull requests, issues and coding agents in one place
+description: >-
+  Forge keeps a local copy of your pull requests, issues, diffs, merge queues,
+  security alerts and activity from GitHub, GitLab, Forgejo, Gitea and
+  Bitbucket, and shows them in one web app. You can review and merge pull
+  requests, triage issues, and open any item in a Git worktree with a terminal
+  for a coding agent.
+
+
+  First sign-in: Forge needs its own token once per browser. Copy the password
+  Umbrel shows for this app and open
+  http://umbrel.local:8491/?auth_token=PASSWORD with the password in place of
+  PASSWORD. Forge then keeps you signed in on that browser. Opening the app
+  without doing this shows "missing or invalid API auth token".
+
+
+  To connect GitHub, add a personal access token as KENN_FORGE_GITHUB_TOKEN in
+  this app's settings on umbrelOS, under environment variables. Forge 0.10.0
+  cannot take provider tokens in its own web settings.
+
+
+  Forge accepts requests only for this Umbrel's .local name, its hostname and
+  its local IP addresses on port 8491.
+
+
+  The image includes Git, tmux and an SSH client. It does not include coding
+  agent programs such as Claude Code or Codex.
+
+
+  Repositories, worktrees, the database and settings are stored on your Umbrel.
+releaseNotes: ""
+
+developer: Kenn Software
+website: https://forge.kenn.io
+dependencies: []
+repo: https://github.com/kenn-io/forge
+support: https://github.com/kenn-io/forge/issues
+
+port: 8491
+gallery: []
+path: ""
+
+defaultUsername: ""
+deterministicPassword: true
+
+submitter: salmonumbrella
+submission: https://github.com/getumbrel/umbrel-apps/pull/XXXX
