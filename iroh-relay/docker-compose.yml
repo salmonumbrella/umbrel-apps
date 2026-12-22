@@ -1,0 +1,21 @@
+version: "3.7"
+services:
+  app_proxy:
+    environment:
+      APP_HOST: iroh-relay_relay_1
+      APP_PORT: 3340
+      # iroh clients can't present Umbrel's browser session. The relay checks
+      # its own access token on /relay. The others are connectivity probes.
+      PROXY_AUTH_WHITELIST: "/relay,/ping,/generate_204,/healthz"
+
+  relay:
+    image: n0computer/iroh-relay:v1.7.0@sha256:078355bb51c14833cdf023563767df6e76d72d08f19c47e983c27608b4f229c0
+    user: "1000:1000"
+    init: true
+    restart: on-failure
+    command: ["--config-path", "/config.toml"]
+    environment:
+      IROH_RELAY_ACCESS_TOKEN: ${APP_PASSWORD}
+      RUST_LOG: info
+    volumes:
+      - ${APP_DATA_DIR}/config.toml:/config.toml:ro

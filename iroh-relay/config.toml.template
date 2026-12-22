@@ -1,0 +1,7 @@
+# TLS is handled in front of the relay, so it serves plain HTTP here.
+http_bind_addr = "[::]:3340"
+enable_metrics = false
+
+# Closed by default. IROH_RELAY_ACCESS_TOKEN replaces this empty list. If it is
+# missing, the relay refuses to start instead of letting everyone in.
+access.shared_token = []

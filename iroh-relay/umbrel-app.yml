@@ -1,0 +1,50 @@
+manifestVersion: 1
+id: iroh-relay
+category: networking
+name: iroh Relay
+version: "1.7.0"
+tagline: Your own relay for iroh apps
+description: >-
+  iroh connects devices directly, peer to peer. When two devices can't reach
+  each other directly, a relay passes their encrypted traffic between them. The
+  relay can't read that traffic.
+
+
+  This is a private relay. Only iroh apps that present its access token can use
+  it. The token is the password shown in this app's default credentials on
+  Umbrel.
+
+
+  To use it, open your iroh app's relay settings and enter:
+
+
+  - Relay URL on your home network: http://umbrel.local:3340 (use your device's
+  own name if you changed it)
+
+  - Access token: the password shown for this app
+
+
+  Your iroh app has to support a custom relay and an access token.
+
+
+  To use the relay away from home, it needs a public HTTPS address. Put a
+  reverse proxy or tunnel with your own domain in front of port 3340. It must
+  support WebSockets.
+releaseNotes: ""
+
+developer: n0
+website: https://www.iroh.computer
+dependencies: []
+repo: https://github.com/n0-computer/iroh
+support: https://github.com/n0-computer/iroh/issues
+
+port: 3340
+gallery: []
+path: ""
+
+defaultUsername: ""
+defaultPassword: ""
+deterministicPassword: true
+
+submitter: salmonumbrella
+submission: https://github.com/getumbrel/umbrel-apps/issues
